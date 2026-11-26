@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Online navbat — reel</title>
+<style>
+  :root {
+    --bg1: #0f0c29; --bg2: #302b63; --bg3: #24243e;
+    --gold: #f5c16c; --pink: #ff6fae; --mint: #3ee6b5; --white: #ffffff; --muted: #c9c6e8;
+    --tg: #2aabee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    font-family: "Inter", "Noto Color Emoji", sans-serif; color: var(--white);
+    background: radial-gradient(1200px 900px at 20% 10%, #4b3fa3 0%, transparent 60%),
+                radial-gradient(1000px 800px at 90% 90%, #8a2d6b 0%, transparent 55%),
+                linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+    position: relative;
+  }
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+           justify-content: center; text-align: center; padding: 0 90px; opacity: 0; }
+  .emoji { font-size: 190px; line-height: 1; margin-bottom: 50px; font-family: "Noto Color Emoji"; }
+  h1 { font-size: 104px; font-weight: 900; line-height: 1.08; letter-spacing: -2px; }
+  h2 { font-size: 76px; font-weight: 800; line-height: 1.15; }
+  p  { font-size: 50px; font-weight: 500; color: var(--muted); line-height: 1.35; margin-top: 36px; }
+  .acc { color: var(--gold); } .pink { color: var(--pink); } .mint { color: var(--mint); }
+
+  /* Fon bezaklari */
+  .orb { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .35;
+         animation: float 15s linear both; }
+  @keyframes float { from { transform: translateY(0) } to { transform: translateY(-320px) } }
+
+  /* Sahna vaqtlari (jami 16 s) */
+  @keyframes s1 { 0%{opacity:0;transform:scale(.9)} 6%{opacity:1;transform:scale(1)} 88%{opacity:1} 100%{opacity:0;transform:scale(1.05)} }
+  .sc1 { animation: s1 2.8s ease both; }
+  .sc2 { animation: s1 2.6s ease 2.8s both; }
+  .sc3 { animation: s1 4.6s ease 5.4s both; }
+  .sc4 { animation: s1 3.2s ease 10s both; }
+  .sc5 { animation: s5 2.8s ease 13.2s both; }
+  @keyframes s5 { 0%{opacity:0;transform:translateY(60px)} 12%{opacity:1;transform:none} 100%{opacity:1} }
+
+  .pop { opacity: 0; animation: pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes pop { from { opacity:0; transform: translateY(40px) scale(.92) } to { opacity:1; transform:none } }
+
+  /* 2-sahna: muammolar */
+  .prob { display: flex; flex-direction: column; gap: 34px; margin-top: 60px; width: 100%; }
+  .prob div { background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.14);
+              border-radius: 36px; padding: 34px 40px; font-size: 52px; font-weight: 600; text-align: left; }
+
+  /* 3-sahna: telefon */
+  .phone { width: 760px; height: 1300px; border-radius: 90px; background: #0e1621;
+           border: 14px solid #1d1d28; box-shadow: 0 40px 120px rgba(0,0,0,.55);
+           position: relative; overflow: hidden; margin-top: 40px; }
+  .tgbar { height: 150px; background: #17212b; display: flex; align-items: center; gap: 26px; padding: 40px 40px 0; }
+  .ava { width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--pink));
+         display: flex; align-items: center; justify-content: center; font-size: 46px; font-family: "Noto Color Emoji"; }
+  .tgname { text-align: left; } .tgname b { font-size: 40px; display: block; } .tgname span { font-size: 30px; color: var(--tg); }
+  .chat { padding: 34px; display: flex; flex-direction: column; gap: 24px; }
+  .msg { max-width: 86%; padding: 24px 30px; border-radius: 30px; font-size: 36px; line-height: 1.3; text-align: left; }
+  .bot { background: #182533; align-self: flex-start; border-bottom-left-radius: 8px; }
+  .me  { background: #2b5278; align-self: flex-end; border-bottom-right-radius: 8px; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .btns span { background: rgba(42,171,238,.18); color: #8fd3ff; border-radius: 18px; padding: 16px 10px;
+               font-size: 32px; text-align: center; font-weight: 600; }
+  .ok { background: linear-gradient(135deg, #1f8f6a, #2fbf8f); font-weight: 700; }
+  .cap3 { font-size: 64px; font-weight: 800; margin-top: 10px; }
+
+  /* 4-sahna: afzalliklar */
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 60px; width: 100%; }
+  .feat div { background: rgba(255,255,255,.08); border-radius: 40px; padding: 44px 30px;
+              border: 2px solid rgba(255,255,255,.12); }
+  .feat i { font-style: normal; font-size: 96px; display: block; margin-bottom: 18px; font-family: "Noto Color Emoji"; }
+  .feat b { font-size: 46px; font-weight: 800; display: block; }
+  .feat small { font-size: 34px; color: var(--muted); display: block; margin-top: 10px; }
+
+  /* 5-sahna: chaqiriq */
+  .who { display: flex; gap: 26px; margin: 50px 0 10px; }
+  .who span { font-size: 44px; font-weight: 700; padding: 22px 36px; border-radius: 60px; }
+  .m { background: rgba(245,193,108,.18); color: var(--gold); border: 2px solid var(--gold); }
+  .w { background: rgba(255,111,174,.18); color: var(--pink); border: 2px solid var(--pink); }
+  .cta { margin-top: 70px; background: linear-gradient(135deg, var(--tg), #1c7fd6); border-radius: 60px;
+         padding: 46px 60px; font-size: 66px; font-weight: 900; box-shadow: 0 25px 80px rgba(42,171,238,.45); }
+  .contact { margin-top: 56px; font-size: 56px; font-weight: 700; }
+  .contact div + div { margin-top: 18px; }
+  .free { margin-top: 50px; font-size: 46px; color: var(--mint); font-weight: 700; }
+  .pulse { animation: pulse 1.2s ease-in-out 13.8s 3 both; }
+  @keyframes pulse { 50% { transform: scale(1.06) } }
+</style>
+</head>
+<body>
+  <div class="orb" style="width:420px;height:420px;left:-120px;top:1300px;background:var(--pink)"></div>
+  <div class="orb" style="width:300px;height:300px;right:-80px;top:300px;background:var(--gold)"></div>
+
+  <!-- 1. Ilmoq -->
+  <section class="scene sc1">
+    <div class="emoji">💈</div>
+    <h1>Mijozlaringiz<br><span class="acc">navbatda</span><br>zerikmoqdami?</h1>
+  </section>
+
+  <!-- 2. Muammo -->
+  <section class="scene sc2">
+    <h2>Tanish holat:</h2>
+    <div class="prob">
+      <div class="pop" style="animation-delay:3.1s">📞 Kun bo‘yi qo‘ng‘iroqlar</div>
+      <div class="pop" style="animation-delay:3.5s">📝 Daftardagi chalkash yozuvlar</div>
+      <div class="pop" style="animation-delay:3.9s">😤 Kelmay qolgan mijozlar</div>
+    </div>
+  </section>
+
+  <!-- 3. Yechim: Telegram bot -->
+  <section class="scene sc3">
+    <div class="cap3">Mijoz <span class="mint">o‘zi yoziladi</span> — 30 soniyada</div>
+    <div class="phone">
+      <div class="tgbar">
+        <div class="ava">✂️</div>
+        <div class="tgname"><b>{{SALON}}</b><span>bot</span></div>
+      </div>
+      <div class="chat">
+        <div class="msg bot pop" style="animation-delay:5.9s">Assalomu alaykum! Xizmatni tanlang:
+          <div class="btns"><span>✂️ Soch olish</span><span>🧔 Soqol</span><span>💅 Manikyur</span><span>💇‍♀️ Ukladka</span></div>
+        </div>
+        <div class="msg me pop" style="animation-delay:6.9s">✂️ Soch olish</div>
+        <div class="msg bot pop" style="animation-delay:7.5s">Bo‘sh vaqtlar — bugun:
+          <div class="btns"><span>10:00</span><span>11:30</span><span>14:00</span><span>16:30</span></div>
+        </div>
+        <div class="msg me pop" style="animation-delay:8.4s">14:00</div>
+        <div class="msg bot ok pop" style="animation-delay:8.9s">✅ Siz bugun 14:00 ga yozildingiz!<br>1 soat oldin eslatamiz 🔔</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Afzalliklar -->
+  <section class="scene sc4">
+    <h2>Sizga nima beradi?</h2>
+    <div class="feat">
+      <div class="pop" style="animation-delay:10.2s"><i>🕐</i><b>24/7</b><small>kechasi ham yozilish</small></div>
+      <div class="pop" style="animation-delay:10.5s"><i>🔔</i><b>Eslatma</b><small>mijoz unutmaydi</small></div>
+      <div class="pop" style="animation-delay:10.8s"><i>📅</i><b>Jadval</b><small>har bir usta uchun</small></div>
+      <div class="pop" style="animation-delay:11.1s"><i>📈</i><b>Ko‘proq mijoz</b><small>bo‘sh vaqt qolmaydi</small></div>
+    </div>
+  </section>
+
+  <!-- 5. Chaqiriq -->
+  <section class="scene sc5">
+    <h1 style="font-size:92px">Online navbat<br><span class="acc">boti</span></h1>
+    <div class="who"><span class="m">💈 Sartaroshxonalar</span><span class="w">💅 Go‘zallik salonlari</span></div>
+    <div class="cta pulse">{{BOT}}</div>
+    <div class="contact"><div>📞 {{TEL}}</div></div>
+    <div class="free">{{TAKLIF}}</div>
+  </section>
+</body>
+</html>
